@@ -1,5 +1,7 @@
 This is a description of the **SWM format** used for storing wave-based song collections, which are handled by the SymbOS Sound Daemon.
 
+SWM is kind of an optimized, RLE-packed and ZX0-compressed Amiga MOD format and can store multiple songs in one file, which share the same channels and samples, if possible.
+
 ### Header
 ```
 0000      2B    "WM"
