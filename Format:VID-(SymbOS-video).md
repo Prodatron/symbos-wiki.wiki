@@ -1,6 +1,6 @@
-This is a description of the VID format used for [[SymPlay]] in [[SymbOS]]. This format is also supported in the [[PC-CPC]] emulator.
+This is a description of the VID format used for SymPlay in SymbOS. This format is also supported in the PC-CPC emulator.
 
-<pre>
+```
 
 ;### 512 byte main header
 movinfbeg
@@ -48,8 +48,8 @@ frmtitact   db 0    ;0=don't change last subtitle, 1=delete last subtitle
 frmtitdat   ds 128-frmtitdat+frminfbeg  ;subtitle data (maximum is about 50 bytes)
                     ;-> 1 byte=text length (0=data terminator), 1 byte=language id, x bytes=text
 
-</pre>
+```
 
 ## See also
 
-* [SGX (SymbOS graphic)](Format:SGX (SymbOS graphic))
+* [SGX (SymbOS graphic)](Format:SGX-(SymbOS-graphic))
