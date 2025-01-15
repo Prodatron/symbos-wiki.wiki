@@ -10,7 +10,7 @@ SWM is a kind of optimized, RLE-packed and ZX0-compressed Amiga MOD format and c
 ```
 ### Song information
 ```
-0000      1B    number of samples (1-64)
+0000      1B    number of samples (1-63)
 0001      1B    number of pattern (1-255)
 0002      1B    number of channels per pattern (currently only 4)
 0003     13B    *res*
