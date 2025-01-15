@@ -130,4 +130,4 @@ Compressed data has to be stored in the following SymbOS-specific way, which is 
 
 ## See also
 
-* [VID (SymbOS video)](https://github.com/Prodatron/symbos-wiki/wiki/Format:VID-(SymbOS-video-file))
+* [VID (SymbOS video)](https://github.com/Prodatron/symbos-wiki/wiki/Format:VID-(SymbOS-video))
