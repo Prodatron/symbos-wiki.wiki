@@ -30,7 +30,7 @@ SWM is a kind of optimized, RLE-packed and ZX0-compressed Amiga MOD format and c
 ### Pattern information
 ```
 ????    ???B    pattern information (number of pattern*number of channels*2)
-                    1W   channel 1 offset (starting from ...)
+                    1W   channel 1 offset (starting from "Song information" byte 0000)
                     1W   channel 2 offset
                     1W   channel 3 offset
                     1W   channel 4 offset
