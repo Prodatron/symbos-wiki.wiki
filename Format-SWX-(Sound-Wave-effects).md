@@ -1,0 +1,1 @@
+Format SWX (Sound Wave effects)
