@@ -69,6 +69,6 @@ Channel data is packed using an RLE-style methode. The upper two bits of the nex
 00iiiiii                     -> full 4 byte of note data
   0nnnnnnn eeee0000 dddddddd    (instument, note, effect, effect data)
 01xxxxxx                     -> use again note data from position actual-(64-x)
-10xxxxxx                     -> x+1 empty notes
+10xxxxxx                     -> x+1 empty notes (0,0,0,0)
 11xxxxxx                     -> repeat last note x+1 times
 ```
