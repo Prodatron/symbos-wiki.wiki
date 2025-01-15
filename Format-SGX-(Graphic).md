@@ -130,4 +130,4 @@ Compressed data has to be stored in the following SymbOS-specific way, which is 
 
 ## See also
 
-* [VID (SymbOS video)](Format-VID-(SymbOS-video))
+* [VID (Video)](Format-VID-(Video))
