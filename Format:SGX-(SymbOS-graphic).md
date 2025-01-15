@@ -109,8 +109,8 @@ On the MSX it would mean: red=7, green=7, blue=4.
 
 On the CPC old generation it means: red=2, green=2, blue=1 (= 1*3^0 + 2*3^1 + 2*3^2 = 25).
 
-
 Palette configuration and colors (for 16 colors format):
+
 ![SymbosSGX](https://github.com/user-attachments/assets/685cc034-e1a6-4f85-add4-0e61e61c0187)
 
 
