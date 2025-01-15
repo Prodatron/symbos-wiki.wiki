@@ -1,4 +1,4 @@
-This is a description of the '''SWM format''' used for storing wave-based song collections, which are handled by the SymbOS Sound Daemon.
+This is a description of the **SWM format** used for storing wave-based song collections, which are handled by the SymbOS Sound Daemon.
 
 ### Header
 ```
