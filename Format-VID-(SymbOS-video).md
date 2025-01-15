@@ -52,4 +52,4 @@ frmtitdat   ds 128-frmtitdat+frminfbeg  ;subtitle data (maximum is about 50 byte
 
 ## See also
 
-* [SGX (SymbOS graphic)](https://github.com/Prodatron/symbos-wiki/wiki/Format:SGX-(SymbOS-graphic))
+* [SGX (SymbOS graphic)](https://github.com/Prodatron/symbos-wiki/wiki/Format-SGX-(SymbOS-graphic))
