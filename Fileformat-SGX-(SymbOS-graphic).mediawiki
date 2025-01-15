@@ -1,4 +1,4 @@
-[[Image:sgxgraphic.gif|thumb|387px|Screen shots showing the same 16 colour SGX graphic in 6 different screen modes]]
+![816px-Sgxgraphic](https://github.com/user-attachments/assets/b21a8e8a-9609-43e5-92ce-2eb601065b32)
 
 This is a description of the '''SGX graphic format''' used in [[SymbOS]] and in [[SymSee]].
 
