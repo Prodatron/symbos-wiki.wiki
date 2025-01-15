@@ -131,4 +131,4 @@ Compressed data has to be stored in the following SymbOS-specific way, which is 
 ## See also
 
 * [VID (SymbOS video)](Format:VID-(SymbOS-video-file))
-[dsds](https://github.com/Prodatron/symbos-wiki/wiki/Format:SGX-(SymbOS-graphic))
+[dsds](Format:SGX-(SymbOS-graphic))
