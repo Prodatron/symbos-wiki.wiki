@@ -4,8 +4,8 @@ documentations, specifications, information
 
 ## File formats
 
-* [SGX (SymbOS graphic)](Format-SGX-(SymbOS-graphic))
-* [VID (SymbOS video)](Format-VID-(SymbOS-video))
+* [SGX (Graphic)](Format-SGX-(Graphic))
+* [VID (Video)](Format-VID-(Video))
 
 ## Specifications
 
