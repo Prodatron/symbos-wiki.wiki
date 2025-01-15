@@ -49,10 +49,10 @@ This is a description of the **SWM format** used for storing wave-based song col
 Each channel contains 64 note positions, each consists of 4 bytes:
 ```
 byte 0    byte 1    byte 2    byte 3
-00iiiiii  0nnnnnnn  eeee0000  dddddddd
+00iiiiii  00nnnnnn  eeee0000  dddddddd
 
-  iiiiii    instrument (1-31, 0=empty/last one)
- nnnnnnn    note ID (1-36, 0=empty)
+  iiiiii    instrument (1-63, 0=empty/last one)
+  nnnnnn    note ID (1-36, 0=empty)
     eeee    effect (#0-#F)
 dddddddd    effect data (#00-#FF)
 ```
@@ -67,7 +67,7 @@ Note IDs will be converted into the following Amiga-like periods:
 Channel data is packed using an RLE-style methode. The upper two bits of the next byte describe what should be done.
 ```
 00iiiiii                     -> full 4 byte of note data
-  0nnnnnnn eeee0000 dddddddd    (instument, note, effect, effect data)
+  00nnnnnn eeee0000 dddddddd    (instument, note, effect, effect data)
 01xxxxxx                     -> use again note data from position actual-(64-x)
 10xxxxxx                     -> x+1 empty notes (0,0,0,0)
 11xxxxxx                     -> repeat last note x+1 times
