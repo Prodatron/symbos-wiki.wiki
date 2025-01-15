@@ -13,7 +13,7 @@ This is a description of the **SWM format** used for storing wave-based song col
 0002      1B    number of channels (currently only 4)
 0003     13B    *res*
 0016     32B    subsong lengthes in global playlist
-0048    ???B    global playlist (sum(subsong lengthes))
+0048    ???B    global playlist (sum[subsong lengthes])
                     1B   pattern id (0-255)
 ```
 ### Sample information
