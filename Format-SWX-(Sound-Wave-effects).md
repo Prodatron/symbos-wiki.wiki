@@ -1,11 +1,10 @@
-This is a description of the '''SWX format''' used for storing wave-based sound effect collections, which are handled by the SymbOS Sound Daemon.
+This is a description of the **SWX format** used for storing wave-based sound effect collections, which are handled by the SymbOS Sound Daemon.
 
 ### Header
 ```
 0000      2B    "WX"
 0002      1W    total data length of the following sample definitions (=1+8*number of samples)
 ```
-
 ### Sample definitions
 ```
 0000      1B    number of samples (1-192)
@@ -16,7 +15,6 @@ This is a description of the '''SWX format''' used for storing wave-based sound 
                     1B   0
                     1B   *res*
 ```
-
 ### Sample PCM data
 ```
 ????      ?B    sample data (8bit signed)
