@@ -12,7 +12,7 @@ SWM is a kind of optimized, RLE-packed and ZX0-compressed Amiga MOD format and c
 ```
 0000      1B    number of samples (1-64)
 0001      1B    number of pattern (1-255)
-0002      1B    number of channels (currently only 4)
+0002      1B    number of channels per pattern (currently only 4)
 0003     13B    *res*
 0016     32B    subsong lengthes in global playlist
 0048    ???B    global playlist (sum[subsong lengthes])
