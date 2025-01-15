@@ -3,7 +3,7 @@ This is a description of the **SWM format** used for storing wave-based song col
 ### Header
 ```
 0000      2B    "WM"
-0002      1W    bit 0-14 -> total length of the following data without sample PCM data
+0002      1W    bit 0-14 -> total uncompressed length of the following data without sample PCM data
                 bit 15   -> data is ZX0 compressed
 ```
 ### Song information
