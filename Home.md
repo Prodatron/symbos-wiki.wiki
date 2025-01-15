@@ -4,7 +4,7 @@ documentations, specifications, information
 
 ## File formats
 
-[SGX (SymbOS graphic)](Fileformat SGX (SymbOS graphic))
+[Fileformat SGX (SymbOS graphic)](Fileformat-SGX-(SymbOS-graphic))
 
 ## Specifications
 
