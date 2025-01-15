@@ -1,4 +1,4 @@
-This is a description of the VID format used for SymPlay in SymbOS. This format is also supported in the PC-CPC emulator.
+This is a description of the **VID format** used for SymPlay in SymbOS. This format is also supported in the PC-CPC emulator.
 
 ```
 
