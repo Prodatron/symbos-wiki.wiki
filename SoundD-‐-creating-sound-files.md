@@ -1,4 +1,4 @@
-The Symbol Sound Daemon offers the possibility to play music and effects platform independent in your own applications, without having to worry about the existing sound hardware and its control. A music file can contain several pieces of music, also called songs, and an effect file can contain a collection of effects. Two different types of sound hardware are supported, PSG-based ("chip music") and wavetable-based (modern PCM technology). PSG sound can be played directly by almost all supported SymbOS platforms using the internal AY chip or similar hardware; wavetable music requires an OPL4 sound card.
+The SymbOS Sound Daemon offers the possibility to play music and effects platform independent in your own applications, without having to worry about the existing sound hardware and its control. A music file can contain several pieces of music, also called songs, and an effect file can contain a collection of effects. Two different types of sound hardware are supported, PSG-based ("chip music") and wavetable-based (modern PCM technology). PSG sound can be played directly by almost all supported SymbOS platforms using the internal AY chip or similar hardware; wavetable music requires an OPL4 sound card.
 
 ### Sound file types
 
@@ -19,7 +19,7 @@ The following describes how to create sound daemon files from the respective sou
 Please download the Sound Daemon conversion package here.
 These scripts must be placed in the same directory as the music files you want to convert.
 
-### Creating PSG music collections
+### Creating PSG MUSIC collections
 
 * create a song project with Arkos Tracker 2 (AT); create all the required songs in the same project by using the subsong function
 * if you have the music pieces in different AT files, you can use the "AKS_Merger" script to merge them into a single file (see below)
@@ -33,7 +33,7 @@ The command line tool "SongToAkg.exe" must be placed in the same directory. You 
 
 The created SKM files can then be tested with the "soundt.exe" tool under SymbOS.
 
-### Creating PSG effect collections
+### Creating PSG EFFECT collections
 
 * create a song with Arkos Tracker 2 (AT) and add all the instruments you want to use as effects
 * the order of the instruments is the same as the order of the effects in the SPX file, with the first one starting with ID 0
@@ -45,3 +45,29 @@ python3 psg_convert.py [filemask].aks X
 The command line tool "SongToSoundEffects.exe" must be placed in the same directory. You can convert a single file or, by using a file mask, multiple files in batch mode.
 
 The created SPX files can then be tested with the "soundt.exe" tool under SymbOS.
+
+### Creating WAVETABLE MUSIC collections
+
+* create one or more MOD music files using a compatible tracker
+* MOD files with 15 and 31 instruments are allowed; currently only 4 channels are supported; an additional 4th or 5th octave is not recognized
+* name the MOD files so that they are sorted alphabetically in the order you want them for the music collection; the first one starts with ID 0
+* convert the MOD file to a SWM file using the MOD_CONVERT.PY script:
+```
+python3 mod_convert.py [filemask].mod
+```
+The file mask must contain all MOD files that should be part of the music collection.
+* the created SWM files can then be tested with the "soundt.exe" tool under SymbOS.
+
+### Creating WAVETABLE EFFECT collections
+
+* create one or more WAV sample files which you want to use in the effect collection
+* WAV files must be mono and in PCM format; they can be both 8 or 16bit, but will always be downrendered to 8bit
+* the minimum frequency is ?? Hz, maximum is ?? Hz
+* the maximum allowed size is 65535 bytes for 8bit samples and 131070 bytes for 16bit samples
+* name the WAV files so that they are sorted alphabetically in the order you want them for the effect collection; the first one starts with ID 0
+* convert the WAV file to a SWX file using the WAV_CONVERT.PY script:
+```
+python3 wav_convert.py [filemask].wav
+```
+The file mask must contain all WAV files that should be part of the effect collection.
+* the created SWX files can then be tested with the "soundt.exe" tool under SymbOS.
