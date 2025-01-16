@@ -1,19 +1,23 @@
-The SymbOS Sound Daemon offers the possibility to play music and effects in your own applications on the existing sound hardware, regardless of the platform. A music file can contain several pieces of music, also called songs, and an effect file can contain a collection of effects. Two different types of sound hardware are supported, PSG-based ("chip music") and wavetable-based (modern PCM technology). PSG sound can be played directly by almost all supported SymbOS platforms using the internal AY chip or similar hardware; wavetable music requires an OPL4 sound card.
+The Symbol Sound Daemon offers the possibility to play music and effects platform independent in your own applications, without having to worry about the existing sound hardware and its control. A music file can contain several pieces of music, also called songs, and an effect file can contain a collection of effects. Two different types of sound hardware are supported, PSG-based ("chip music") and wavetable-based (modern PCM technology). PSG sound can be played directly by almost all supported SymbOS platforms using the internal AY chip or similar hardware; wavetable music requires an OPL4 sound card.
 
 ### Sound file types
 
 There are therefore four different types of sound files:
 
-* Effect collections for PSG devices (SPX)
-* Music collections for PSG devices (SPM)
-* Effect collections for wavetable devices (SWX)
-* Music collections for wavetable devices (SWM)
+* Music collections for PSG devices ([SPM](Format-SPM-(SoundD-PSG-music)))
+* Effect collections for PSG devices ([SPX](Format-SPX-(SoundD-PSG-effects)))
+* Music collections for wavetable devices ([SWM](Format-SWM-(SoundD-Wave-music)))
+* Effect collections for wavetable devices ([SWX](Format-SWX-(SoundD-Wave-effects)))
 
 The handling of PSG effects and PSG music pieces is based on the Arkos Tracker 2 and its player, which is why they have to be created from Arkos Tracker files.
 
 Wavetable-based effects are generated from WAV files, music pieces from MOD files known from the Amiga. The latter are converted into a proprietary optimized and compressed format.
 
+## Conversion
+
 The following describes how to create sound daemon files from the respective sources, which can then be used for your own applications.
+Please download the Sound Daemon conversion package here.
+These scripts must be placed in the same directory as the music files you want to convert.
 
 ### Creating PSG music collections
 
