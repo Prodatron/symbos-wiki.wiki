@@ -69,7 +69,7 @@ The file mask must contain all MOD files that should be part of the music collec
 
 * create one or more WAV sample files which you want to use in the effect collection
 * WAV files must be mono and in PCM format; they can be both 8 or 16bit, but will always be downrendered to 8bit
-* the minimum frequency is ?? Hz, maximum is ?? Hz
+* the minimum frequency is 3675 Hz, the maximum is 30863 Hz
 * the maximum allowed size is 65535 bytes for 8bit samples and 131070 bytes for 16bit samples
 * name the WAV files so that they are sorted alphabetically in the order you want them for the effect collection; the first one starts with ID 0
 * convert the WAV file to a SWX file using the CONVERT_WAV.PY script:
@@ -79,8 +79,12 @@ python3 convert_wav.py [filemask].wav
 The file mask must contain all WAV files that should be part of the effect collection.
 * the created SWX files can then be tested with the "soundt.exe" tool under SymbOS.
 
-
 ### Merging AKS files
 
-[...]
+Arkos Tracker supports multiple subsongs in a single song file. However, it does not support adding an external song as a new subsong to an existing one, which would be very useful if you want to bundle different songs into a single song collection.
 
+To achieve this, an additional script is included, AKS_MERGE.PY, which does exactly this task.
+```
+python3 aks_merge.py [filemask].aks [fileout].aks
+```
+This will merge all subsongs of the AKS files specified by the file mask into a new AKS file. Duplicate instruments will be removed to optimize size.
