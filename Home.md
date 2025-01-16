@@ -14,7 +14,7 @@ documentations, specifications, information
 
 ## Documentations
 
-* [SoundDaemon: Creating sound files](SoundDaemon\:-Creating-sound-files)
+* [SoundDaemon Creating sound files](SoundDaemon\:-Creating-sound-files)
 
 ## Specifications
 
