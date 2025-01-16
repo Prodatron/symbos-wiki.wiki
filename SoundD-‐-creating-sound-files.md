@@ -78,3 +78,9 @@ python3 convert_wav.py [filemask].wav
 ```
 The file mask must contain all WAV files that should be part of the effect collection.
 * the created SWX files can then be tested with the "soundt.exe" tool under SymbOS.
+
+
+### Merging AKS files
+
+[...]
+
