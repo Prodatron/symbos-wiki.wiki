@@ -12,6 +12,10 @@ documentations, specifications, information
 * [SWM (SoundDaemon Wave music)](Format-SWM-(SoundD-Wave-music))
 * [SWX (SoundDaemon Wave effects)](Format-SWX-(SoundD-Wave-effects))
 
+## Documentations
+
+* [SoundDaemon: Creating sound files](SoundDaemon:-Creating-sound-files)
+
 ## Specifications
 
 ## Information
