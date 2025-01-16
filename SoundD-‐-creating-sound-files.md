@@ -31,10 +31,10 @@ These scripts must be placed in the same directory as the music files you want t
 * create a song project with Arkos Tracker 2 (AT); create all the required songs in the same project by using the subsong function
 * if you have the music pieces in different AT files, you can use the "AKS_Merger" script to merge them into a single file (see below)
 * save the song as an "AKS" file: "File" -> "Save song"/"Save song as..."
-* convert the AKG file to an SPM file using the AKS_CONVERT.PY script:
+* convert the AKG file to an SPM file using the CONVERT_AKS.PY script:
 
 ```
-python3 aks_convert.py [filemask].aks M
+python3 convert_aks.py [filemask].aks M
 ```
 The command line tool "SongToAkg.exe" must be placed in the same directory. You can convert a single file or, by using a file mask, multiple files in batch mode.
 
@@ -45,9 +45,9 @@ The created SKM files can then be tested with the "soundt.exe" tool under SymbOS
 * create a song with Arkos Tracker 2 (AT) and add all the instruments you want to use as effects
 * the order of the instruments is the same as the order of the effects in the SPX file, with the first one starting with ID 0
 * save the song as an "AKS" file: "File" -> "Save song"/"Save song as..."
-* convert the AKS file into an SPX file using the AKS_CONVERT.PY script
+* convert the AKS file into an SPX file using the CONVERT_AKS.PY script
 ```
-python3 aks_convert.py [filemask].aks X
+python3 convert_aks.py [filemask].aks X
 ```
 The command line tool "SongToSoundEffects.exe" must be placed in the same directory. You can convert a single file or, by using a file mask, multiple files in batch mode.
 
@@ -58,9 +58,9 @@ The created SPX files can then be tested with the "soundt.exe" tool under SymbOS
 * create one or more MOD music files using a compatible tracker
 * MOD files with 15 and 31 instruments are allowed; currently only 4 channels are supported; an additional 4th or 5th octave is not recognized
 * name the MOD files so that they are sorted alphabetically in the order you want them for the music collection; the first one starts with ID 0
-* convert the MOD file to a SWM file using the MOD_CONVERT.PY script:
+* convert the MOD file to a SWM file using the CONVERT_MOD.PY script:
 ```
-python3 mod_convert.py [filemask].mod
+python3 convert_mod.py [filemask].mod
 ```
 The file mask must contain all MOD files that should be part of the music collection.
 * the created SWM files can then be tested with the "soundt.exe" tool under SymbOS.
@@ -72,9 +72,9 @@ The file mask must contain all MOD files that should be part of the music collec
 * the minimum frequency is ?? Hz, maximum is ?? Hz
 * the maximum allowed size is 65535 bytes for 8bit samples and 131070 bytes for 16bit samples
 * name the WAV files so that they are sorted alphabetically in the order you want them for the effect collection; the first one starts with ID 0
-* convert the WAV file to a SWX file using the WAV_CONVERT.PY script:
+* convert the WAV file to a SWX file using the CONVERT_WAV.PY script:
 ```
-python3 wav_convert.py [filemask].wav
+python3 convert_wav.py [filemask].wav
 ```
 The file mask must contain all WAV files that should be part of the effect collection.
 * the created SWX files can then be tested with the "soundt.exe" tool under SymbOS.
