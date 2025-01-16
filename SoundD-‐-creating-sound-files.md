@@ -20,7 +20,10 @@ Wavetable-based effects are generated from WAV files, music pieces from MOD file
 ## Conversion
 
 The following describes how to create sound daemon files from the respective sources, which can then be used for your own applications.
-Please download the Sound Daemon conversion package here.
+Please download the Sound Daemon conversion package here:
+
+[...]
+
 These scripts must be placed in the same directory as the music files you want to convert.
 
 ### Creating PSG MUSIC collections
