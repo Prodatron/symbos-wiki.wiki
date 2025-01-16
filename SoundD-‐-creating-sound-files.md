@@ -4,7 +4,7 @@ The SymbOS Sound Daemon offers the possibility to play music and effects platfor
 
 Two different types of sound hardware are supported, PSG-based ("chip music") and wavetable-based (modern PCM technology). PSG sound can be played directly by almost all supported SymbOS platforms using the internal AY chip or similar hardware; wavetable music requires an OPL4 sound card.
 
-### Sound file types
+### Types of sound files
 
 There are therefore four different types of sound files:
 
