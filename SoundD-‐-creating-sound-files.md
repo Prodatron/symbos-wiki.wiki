@@ -1,4 +1,8 @@
-The SymbOS Sound Daemon offers the possibility to play music and effects platform independent in your own applications, without having to worry about the existing sound hardware and its control. A music file can contain several pieces of music, also called songs, and an effect file can contain a collection of effects. Two different types of sound hardware are supported, PSG-based ("chip music") and wavetable-based (modern PCM technology). PSG sound can be played directly by almost all supported SymbOS platforms using the internal AY chip or similar hardware; wavetable music requires an OPL4 sound card.
+## Overview
+
+The SymbOS Sound Daemon offers the possibility to play music and effects platform independent in your own applications, without having to worry about the existing sound hardware and its control. A music file can contain several pieces of music, also called songs, and an effect file can contain a collection of effects.
+
+Two different types of sound hardware are supported, PSG-based ("chip music") and wavetable-based (modern PCM technology). PSG sound can be played directly by almost all supported SymbOS platforms using the internal AY chip or similar hardware; wavetable music requires an OPL4 sound card.
 
 ### Sound file types
 
