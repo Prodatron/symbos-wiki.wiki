@@ -7,10 +7,10 @@ documentations, specifications, information
 * [SGX (Graphic)](Format-SGX-(Graphic))
 * [VID (Video)](Format-VID-(Video))
 
-* [SPM (Sound PSG music)](Format-SPM-(Sound-PSG-music))
-* [SPX (Sound PSG effects)](Format-SPX-(Sound-PSG-effects))
-* [SWM (Sound Wave music)](Format-SWM-(Sound-Wave-music))
-* [SWX (Sound Wave effects)](Format-SWX-(Sound-Wave-effects))
+* [SPM (SoundDaemon PSG music)](Format-SPM-(SoundD-PSG-music))
+* [SPX (SoundDaemon PSG effects)](Format-SPX-(SoundD-PSG-effects))
+* [SWM (SoundDaemon Wave music)](Format-SWM-(SoundD-Wave-music))
+* [SWX (SoundDaemon Wave effects)](Format-SWX-(SoundD-Wave-effects))
 
 ## Specifications
 
