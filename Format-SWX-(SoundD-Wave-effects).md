@@ -11,9 +11,9 @@ This is a description of the **SWX format** used for storing wave-based sound ef
 0001    ???B    sample definitions (number of samples*8)
                     2B   0
                     2B   length
-                    2B   repeat offset
+                    2B   repeat offset or -1 (=no repeat); for WAV files this is always -1
                     1B   0
-                    1B   *res*
+                    1B   Amiga pitch value/4 (=11025*324/samplerate/4)
 ```
 ### Sample PCM data
 ```
