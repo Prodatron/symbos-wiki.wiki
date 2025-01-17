@@ -8,7 +8,7 @@ SPX is not much more than an Arkos Tracker AKX file (compiled effects for effect
 0002      1W    bit 0-14 -> total uncompressed length of the following data
                 bit 15   -> data is ZX0 compressed
 ```
-When compression is used, the following parts "AKX data" and "Relocator table" are compressed as one package in [SymbOS ZX0 compression format](SymbOS-ZX0-compression-format).
+When compression is used, the following parts "AKX data" and "Relocator table" are compressed as one package in [SymbOS ZX0 compression format](SymbOS-ZX0-compression).
 
 ### AKX data
 ```
