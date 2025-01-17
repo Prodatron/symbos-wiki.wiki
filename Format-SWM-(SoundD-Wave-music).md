@@ -8,6 +8,9 @@ SWM is a kind of optimized, RLE-packed and ZX0-compressed Amiga MOD format and c
 0002      1W    bit 0-14 -> total uncompressed length of the following data without sample PCM data
                 bit 15   -> data is ZX0 compressed
 ```
+If data is compressed, the following parts "Song information", "Sample information", "Pattern information", "Channel data" are compressed as one package in [SymbOS ZX0 compression format](SymbOS-ZX0-compression-format).
+
+
 ### Song information
 ```
 0000      1B    number of samples (1-63)
