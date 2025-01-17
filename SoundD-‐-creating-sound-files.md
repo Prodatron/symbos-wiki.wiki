@@ -29,7 +29,7 @@ These scripts must be placed in the same directory as the music files you want t
 ### Creating PSG MUSIC collections
 
 * create a song project with Arkos Tracker 2 (AT); create all the required songs in the same project by using the subsong function
-* if you have the music pieces in different AT files, you can use the "AKS_Merger" script to merge them into a single file (see below)
+* if you have the music pieces in different AT files, you can use the "[AKS_Merger](#merging-aks-files)" script to merge them into a single file ([see below](#merging-aks-files))
 * save the song as an "AKS" file: "File" -> "Save song"/"Save song as..."
 * convert the AKG file to an SPM file using the CONVERT_AKS.PY script:
 
