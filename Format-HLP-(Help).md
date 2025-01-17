@@ -1,0 +1,1 @@
+This is a description of the **HLP hypertext format** used in the Help Browser.
