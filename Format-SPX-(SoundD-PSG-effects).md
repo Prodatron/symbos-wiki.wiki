@@ -17,4 +17,4 @@ When compression is used, the following parts "AKX data" and "Relocator table" a
 
 ### Relocator table
 
-[See here](Format-SPX-(SoundD-PSG-effects#relocator-table)).
+[See here](Format-SPM-(SoundD-PSG-music#relocator-table)).
