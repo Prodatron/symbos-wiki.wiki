@@ -1,20 +1,21 @@
-SymbOS supports the handling of compressed data on Kernel and File Manager level to keep files as short as possible.
+SymbOS supports processing compressed data at the kernel and file manager level to keep files as short as possible.
 
-For compressing data the "ZX0 data compressor" by Einar Saukas is used, see:
+For compressing data, the “ZX0 data compressor” by Einar Saukas is used, see:
+
 https://github.com/einar-saukas/ZX0
-It provides one of the best combination of compression rate, low complexity and decompression speed. The rate is similiar to ZIP, the speed is one of the fastest on 8bit systems.
 
-The SymbOS File Manager is able to handle compressed data blocks inside a file like it would be uncompressed data, which means, an app can read these blocks in the same transparent way like normal data. This is used in several SymbOS-specific file formats as well as for optional compressing of existing file types ([List of SymbOS related file types using compression](List-of-SymbOS-related-file-types-using-compression)).
+It offers one of the best combinations of compression rate, low complexity and decompression speed. The rate is similar to ZIP, the speed is one of the fastest on 8-bit systems.
 
-The File Manager expects a compressed data block inside a file to be stored in the following way:
+The SymbOS file manager can process compressed data blocks in a file like uncompressed data, meaning that an app can read these blocks in the same transparent way as normal data. This is used in several SymbOS-specific file formats as well as for optionally compressing existing file types ([List of SymbOS-related file types using compression](List-of-SymbOS--related-file-types-using-compression)).
+
+The file manager expects a compressed data block within a file to be stored as follows:
 ```
 0000      1W    length of the following data block
-                = 4 + 2 + length(non compressed data) + length(compressed data)
+                = 4 + 2 + length(uncompressed data) + length(compressed data)
 
-0000      4B    last 4 bytes of the data (not compressed)
-0004      1W    size of non compressed part at the beginning (usually 0)
-0006      ?B    non compressed part of the data (required e.g. for metadata etc.; usually empty)
+0000      4B    last 4 bytes of the data (uncompressed)
+0004      1W    size of uncompressed part at the beginning (normally 0)
+0006      ?B    non compressed part of the data (required e.g. for metadata etc.; normally empty)
 ????      ?B    compressed part of the data without the last 4 bytes
 ```
-It is possible to store an amount of bytes at the beginning of the data block without compression. This makes it possible to read a part of the data from the file, e.g. metadata, without the need to uncompress the whole block. The last 4 bytes of the data have to be stored separately at
-the beginning. This is necessary to be able to overlap compressed with uncompressed data during the uncompressing process, as compressed data has to end a few bytes behind the end of the uncompressed data.
+It is possible to store a number of bytes at the beginning of the data block without compression. This makes it possible to read part of the data from the file, e.g. metadata, without having to decompress the entire block. The last 4 bytes of the data must be stored separately at the beginning. This is necessary to allow overlap of compressed and uncompressed data during decompression, since the compressed data must end a few bytes behind the end of the uncompressed data.
