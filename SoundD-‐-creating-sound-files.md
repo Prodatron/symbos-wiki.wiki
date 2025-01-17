@@ -24,7 +24,7 @@ Please download the Sound Daemon conversion package here:
 
 [...]
 
-These scripts must be placed in the same directory as the music files you want to convert.
+These scripts must be placed in the same directory as the sound files you want to convert.
 
 ### Creating PSG MUSIC collections
 
