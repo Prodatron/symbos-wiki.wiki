@@ -8,7 +8,7 @@ SPM is not much more than an Arkos Tracker AKG file (compiled song for generic p
 0002      1W    bit 0-14 -> total uncompressed length of the following data
                 bit 15   -> data is ZX0 compressed
 ```
-When compression is used, the following parts "AKG data" and "Relocator table" are compressed as one package in [SymbOS ZX0 compression format](SymbOS-ZX0-compression-format).
+When compression is used, the following parts "AKG data" and "Relocator table" are compressed as one package in [SymbOS ZX0 compression format](SymbOS-ZX0-compression).
 
 ### AKG data
 
