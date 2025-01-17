@@ -17,5 +17,5 @@ This is a description of the **SWX format** used for storing wave-based sound ef
 ```
 ### Sample PCM data
 ```
-????      ?B    sample data (8bit signed)
+????      ?B    sample data (8bit signed; 0=center, 128=lowest, 127=highest)
 ```
