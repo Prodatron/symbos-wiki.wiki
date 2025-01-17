@@ -13,9 +13,9 @@ There are therefore four different types of sound files:
 * Music collections for wavetable devices ([SWM](Format-SWM-(SoundD-Wave-music)))
 * Effect collections for wavetable devices ([SWX](Format-SWX-(SoundD-Wave-effects)))
 
-The handling of PSG effects and PSG music pieces is based on the Arkos Tracker 2 and its player, which is why they have to be created from Arkos Tracker files.
+The handling of PSG effects and PSG songs is based on the Arkos Tracker 2 and its player, which is why they have to be created from Arkos Tracker files.
 
-Wavetable-based effects are generated from WAV files, music pieces from MOD files known from the Amiga. The latter are converted into a proprietary optimized and compressed format.
+Wavetable-based effects are generated from WAV files, songs from MOD files known from the Amiga. The latter are converted into a proprietary optimized and compressed format.
 
 ## Conversion
 
