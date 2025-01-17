@@ -1,6 +1,6 @@
 This is a description of the **SPM** format used to store PSG-based song collections managed by the SymbOS Sound Daemon.
 
-SPM is not much more than an Arkos Tracker AKG file with a packed relocator table attached. All data behind the header can optionally be in compressed form.
+SPM is not much more than an Arkos Tracker AKG file (compiled song for generic player) with a packed relocator table attached. All data behind the header can optionally be in compressed form.
 
 ### Header
 ```
