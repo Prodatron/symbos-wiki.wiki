@@ -14,6 +14,7 @@ documentations, specifications, information
 
 ## Documentations
 
+* [SymbOS ZX0 compression](SymbOS-ZX0-compression)
 * [SoundDaemon - creating sound files](SoundD-%E2%80%90-creating-sound-files)
 
 ## Specifications
