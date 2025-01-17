@@ -13,9 +13,16 @@ When compression is used, the following parts "AKG data" and "Relocator table" a
 ### AKG data
 
 ```
+0000      1W    length of the AKG data
+0002      1W    length of the relocator table
+0004   ????W    AKG data (compiled to address #0004)
 ```
 
 ### Relocator table
 
+The data stream of the packed relocator table describes which words in the AKG/AKX data must be modified for the new location in memory.
 ```
+1xxxxxxx            -> skip X bytes and relocate one 1 word
+0xxxxxxx yyyyyyyy   -> skip X bytes and relocate Y words (Y can be 0 as well)
+00000000 00000000   -> EOF
 ```
