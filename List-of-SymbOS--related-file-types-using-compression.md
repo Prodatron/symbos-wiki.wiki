@@ -1,6 +1,6 @@
 ## SymbOS-specific file types
 
-* [HLP](Format-SGX-(Help)) (help document/manual/eBook)
+* [HLP](Format-HLP-(Help)) (help document/manual/eBook)
 * [SGX](Format-SGX-(Graphic)) (graphic)
 * [SPM](Format-SPM-(SoundD-PSG-music)) (SoundDaemon PSG music collection)
 * [SPX](Format-SPX-(SoundD-PSG-effects)) (SoundDaemon PSG effect collection)
