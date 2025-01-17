@@ -79,6 +79,8 @@ python3 convert_wav.py [filemask].wav
 The file mask must contain all WAV files that should be part of the effect collection.
 * the created SWX files can then be tested with the "soundt.exe" tool under SymbOS.
 
+## Miscellaneous
+
 ### Merging AKS files
 
 Arkos Tracker supports multiple subsongs in a single song file. However, it does not support adding an external song as a new subsong to an existing one, which would be very useful if you want to bundle different songs into a single song collection.
@@ -88,3 +90,7 @@ To achieve this, an additional script is included, AKS_MERGE.PY, which does exac
 python3 aks_merge.py [filemask].aks [fileout].aks
 ```
 This will merge all subsongs of the AKS files specified by the file mask into a new AKS file. Duplicate instruments will be removed to optimize size.
+
+### Using Python
+
+All scripts are written in Python, so to run and use them you need to have Python 3 installed on your computer. In many cases, modern installations should already have it. If not, it's easy: just download and install it, and that's all.
