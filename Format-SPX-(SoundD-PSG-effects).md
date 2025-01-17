@@ -16,7 +16,6 @@ When compression is used, the following parts "AKX data" and "Relocator table" a
 0002      1W    length of the relocator table
 0004   ????W    AKG data (compiled to address #0004)
 ```
-
 ### Relocator table
 
 [See here](Format-SPM-(SoundD-PSG-music)#relocator-table).
