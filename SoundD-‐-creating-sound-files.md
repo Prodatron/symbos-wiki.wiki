@@ -37,7 +37,7 @@ These scripts must be placed in the same directory as the sound files you want t
 python3 convert_aks.py [filemask].aks M
 python3 convert_aks.py [filemask].aks M[number of subsongs]
 ```
-The command line tool "SongToAkg.exe" must be placed in the same directory. You can convert a single file or, by using a file mask, multiple files in batch mode.
+The command line tools "SongToAkg.exe" and "zx0.exe" must be placed in the same directory. You can convert a single file or, by using a file mask, multiple files in batch mode.
 * if the M option is specified without an additional number only the first (main) song of an AKS file will be converted into a SPM file
 * if a number is attated to the M option (e.g. M3) the first [number] songs/subsongs of one AKS file will be converted into one SPM file
 
@@ -52,7 +52,7 @@ The created SKM files can then be tested with the "soundt.exe" tool under SymbOS
 ```
 python3 convert_aks.py [filemask].aks X
 ```
-The command line tool "SongToSoundEffects.exe" must be placed in the same directory. You can convert a single file or, by using a file mask, multiple files in batch mode.
+The command line tools "SongToSoundEffects.exe" and "zx0.exe" must be placed in the same directory. You can convert a single file or, by using a file mask, multiple files in batch mode.
 
 The created SPX files can then be tested with the "soundt.exe" tool under SymbOS.
 
@@ -79,7 +79,7 @@ The file mask must contain all MOD files that should be part of the music collec
 ```
 python3 convert_wav.py [filemask].wav
 ```
-The file mask must contain all WAV files that should be part of the effect collection.
+The command line tool "zx0.exe" must be placed in the same directory. The file mask must contain all WAV files that should be part of the effect collection.
 * the created SWX files can then be tested with the "soundt.exe" tool under SymbOS.
 
 ## Miscellaneous
