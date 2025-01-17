@@ -42,7 +42,7 @@ The command line tools "SongToAkg.exe" and "zx0.exe" must be placed in the same 
 * if the M option is specified without an additional number, only the first (main) song of an AKS file is converted to an SPM file
 * if a number is appended to the M option (e.g. M3), all first [number] songs/subsongs of an AKS file are converted to an SPM file
 
-The created SKM files can then be tested with the "soundt.exe" tool under SymbOS.
+The created SPM files can then be tested with the "soundt.exe" tool under SymbOS.
 
 ### Creating PSG EFFECT collections
 
