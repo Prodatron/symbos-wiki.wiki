@@ -9,7 +9,7 @@
 
 ## Existing file types
 
-The following file types can be stored compressed using the [general compression header](SymbOS-ZX0-compression-format#general-compression-header). In this form they can still be processed by the associated SymbOS applications.
+The following file types can be stored compressed using the [general compression header](SymbOS-ZX0-compression#general-compression-header). In this form they can still be processed by the associated SymbOS applications.
 
 * ST2 (compiled Soundtrakker 128)
 * SKM (compiled Starkos Tracker)
