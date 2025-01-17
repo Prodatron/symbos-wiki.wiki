@@ -1,6 +1,6 @@
 This is a description of the **SPX** format used to store PSG-based effect collections managed by the SymbOS Sound Daemon.
 
-SPX is not much more than an Arkos Tracker AKX file (compiled sound effect file) with a packed relocator table attached. All data behind the header can optionally be in compressed form.
+SPX is not much more than an Arkos Tracker AKX file (compiled effects for effect player) with a packed relocator table attached. All data behind the header can optionally be in compressed form.
 
 ### Header
 ```
@@ -17,5 +17,4 @@ When compression is used, the following parts "AKX data" and "Relocator table" a
 
 ### Relocator table
 
-```
-```
+[See here](Format-SPX-(SoundD-PSG-effects#relocator-table)).
