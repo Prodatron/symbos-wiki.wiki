@@ -22,6 +22,7 @@ Wavetable-based effects are generated from WAV files, songs from MOD files known
 The following describes how to create sound daemon files from the respective sources, which can then be used for your own applications.
 Please download the Sound Daemon conversion package here:
 
+[![Download](https://img.shields.io/badge/Download-File-blue)](https://raw.github.com/Prodatron/symsys-sounddaemon/main/convert/convert.zip)
 [Sound Daemon conversion tools](https://raw.github.com/Prodatron/symsys-sounddaemon/main/convert/convert.zip)
 
 These scripts must be placed in the same directory as the sound files you want to convert.
