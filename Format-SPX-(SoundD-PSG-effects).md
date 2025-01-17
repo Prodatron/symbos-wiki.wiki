@@ -10,9 +10,11 @@ SPX is not much more than an Arkos Tracker AKX file (compiled effects for effect
 ```
 When compression is used, the following parts "AKX data" and "Relocator table" are compressed as one package in [SymbOS ZX0 compression format](SymbOS-ZX0-compression-format).
 
-### AKX data
-
+### AKG data
 ```
+0000      1W    length of the AKG data
+0002      1W    length of the relocator table
+0004   ????W    AKG data (compiled to address #0004)
 ```
 
 ### Relocator table
