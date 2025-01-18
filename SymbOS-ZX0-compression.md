@@ -6,7 +6,7 @@ https://github.com/einar-saukas/ZX0
 
 It offers one of the best combinations of compression rate, low complexity and decompression speed. The rate is similar to ZIP, the speed is one of the fastest on 8-bit systems.
 
-The SymbOS file manager can process compressed data blocks in a file like uncompressed data, meaning that an app can read these blocks in the same transparent way as normal data. This is used in several SymbOS-specific file formats as well as for optionally [compressing existing file types](#general-compression-header) ([List of SymbOS-related file types using compression](List-of-SymbOS--related-file-types-using-compression)).
+The SymbOS file manager can process compressed data blocks in a file like uncompressed data, meaning that an app can read these blocks in the same transparent way as normal data. This is used in several SymbOS-specific file formats as well as for optionally [compressed existing file types](#general-compression-header) ([List of SymbOS-related file types using compression](List-of-SymbOS--related-file-types-using-compression)).
 
 The file manager expects a compressed data block within a file to be stored as follows:
 ```
