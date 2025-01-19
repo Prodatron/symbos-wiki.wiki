@@ -13,7 +13,7 @@ byte 0: [bit0-6] width in bytes (1-63)
 byte 1: width in pixel (1-252)
 byte 2: height in pixel (1-255)
 if uncompressed:
-byte 3-n: linear graphic data (size = byte0 * byte2)
+byte 3-n: linear graphic data (size = byte0 * byte2[bit0-6])
 if compressed:
 byte 3,4: size of compressed graphic data
 byte 5-n: compressed linear graphic data (ZX0 with SymbOS-specific header, see below)
