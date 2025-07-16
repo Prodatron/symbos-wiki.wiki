@@ -5,7 +5,6 @@
 * [SPM](Format-SPM-(SoundD-PSG-music)) (SoundDaemon PSG music collection)
 * [SPX](Format-SPX-(SoundD-PSG-effects)) (SoundDaemon PSG effect collection)
 * [SWM](Format-SWM-(SoundD-Wave-music)) (SoundDaemon Wavetable music collections)
-* [SWX](Format-SWX-(SoundD-Wave-effects)) (SoundDaemon Wavetable effect collections)
 
 ## Existing file types
 
