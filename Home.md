@@ -4,6 +4,7 @@ documentations, specifications, information
 
 ## File formats
 
+* [HLP (Help)](Format-HLP-(Help))
 * [SGX (Graphic)](Format-SGX-(Graphic))
 * [VID (Video)](Format-VID-(Video))
 
