@@ -15,7 +15,7 @@ There are therefore four different types of sound files:
 
 The handling of PSG effects and PSG songs is based on the Arkos Tracker 2 and its player, which is why they have to be created from Arkos Tracker files.
 
-Wavetable-based effects are generated from WAV files, songs from MOD files known from the Amiga. The latter are converted into a proprietary optimized and compressed format.
+Wavetable-based effects are generated from WAV files, songs from MOD files known from the Amiga or from ScreamTracker 3 (S3M) files. The latter are converted into a proprietary optimized and compressed format.
 
 ## Conversion
 
@@ -59,15 +59,29 @@ The created SPX files can then be tested with the "soundt.exe" tool under SymbOS
 
 ### Creating WAVETABLE MUSIC collections
 
-* create one or more MOD music files using a compatible tracker
-* MOD files with 15 and 31 instruments are allowed; currently only 4 channels are supported; an additional 4th or 5th octave is not recognized
-* name the MOD files so that they are sorted alphabetically in the order you want them for the music collection; the first one starts with ID 0
-* convert the MOD file to a SWM file using the CONVERT_MOD.PY script:
+* create one or more MOD or S3M music files using a compatible tracker
+* MOD files with 15 and 31 instruments are allowed; 4 channels; an additional 4th or 5th octave is not recognized
+* S3M files (ScreamTracker 3) with up to 8 PCM channels are allowed (since 11/2026, see below)
+* name the files so that they are sorted alphabetically in the order you want them for the music collection; the first one starts with ID 0
+* convert the files to a SWM file using the CONVERT_MOD.PY script:
 ```
 python3 convert_mod.py [filemask].mod
+python3 convert_mod.py [filemask].s3m
+python3 convert_mod.py [filemask].mod fileout.swm
 ```
-The file mask must contain all MOD files that should be part of the music collection.
+The file mask must contain all files that should be part of the music collection. Without an output file name every file becomes a SWM of its own; with an output file name all files are merged into one collection (MOD and S3M can be mixed, the collection then has 8 channels as soon as one file needs more than 4). The command line tool "zx0.exe" must be placed in the same directory.
 * the created SWM files can then be tested with the "soundt.exe" tool under SymbOS.
+
+What the converter does with S3M files:
+* a S3M whose order list has several parts (separated by the end marker 255) gives one subsong per part
+* the sample rate of an instrument (C2SPD) becomes a transposition in halftones plus a finetune; notes outside of the 8 octaves of the SWM format are clamped (warning)
+* unsigned samples become signed, 16 bit samples lose their lower byte, stereo samples keep the left channel, samples longer than 65532 bytes are cut (warnings)
+* the volume column goes into the volume field of the SWM note (0-64 -> 31 steps), a key off (^^) becomes volume 0
+* effects: A speed (ticks), B jump (inside the part), C break (row 0 only), D volume slide (DxF/DFy fine, Dxy with both nibbles = slide down y like ST3), E/F portamento (EFx/FFx fine, EEx/FEx extra fine rounded to a fine slide), G, H, J, K, L, O sample offset (9xx), Q retrigger (the volume change x is ignored), R tremolo, S2/S3/S4/SB/SC/SD/SE (= E5/E4/E7/E6/EC/ED/EE), U fine vibrato (depth/4); the effect memory of ST3 (00 = last value) is resolved by the converter
+* not supported (removed with a warning): I tremor, S8/X panning, T tempo, V global volume, S1 glissando, SA stereo control, SF funk repeat
+* the tempo is always 125 (50 ticks per second); a module with another tempo plays slower or faster by the difference
+* files written by ST 3.00 (or with the flag "ST3.00 volume slides") get the SWM flag for volume slides on the first tick
+* limits of the Sound Daemon: the song, sample and pattern data of a music must fit into 26.5K uncompressed (MUSLOD reports "cpu memory full" otherwise); a music can use up to 64 pairs (sample, offset) for 9xx, they take wave IDs out of the effect range (64-127) while the music is loaded
 
 ### Creating WAVETABLE EFFECT collections
 
