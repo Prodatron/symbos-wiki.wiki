@@ -81,6 +81,7 @@ S3M conversion rules:
 * not supported (removed with warning) -> I tremor, S8/X panning, T tempo, V global volume, S1 glissando, SA stereo control, SF funk repeat
 * tempo always 125 (50 ticks per second); module with other tempo plays slower or faster by the difference
 * files written by ST 3.00 (or flag "ST3.00 volume slides") get SWM flag for volume slides on first tick
+* Oxx behind loop start of looped sample -> own sample (rest from offset, then loop region), as ST3 plays it; Oxx beyond sample end -> plays from loop start (Sound Daemon), sample without loop stays silent
 * Sound Daemon limits -> song, sample and pattern data max. 26.5K uncompressed (else MUSLOD reports "cpu memory full"); max. 64 pairs (sample, offset) for 9xx, they take wave IDs from effect range (64-127) while music is loaded
 
 ### Creating WAVETABLE EFFECT collections

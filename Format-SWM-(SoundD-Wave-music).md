@@ -82,8 +82,9 @@ dddddddd    effect data (#00-#FF)
 The MOD effects 0-F (E0-EF) as in ProTracker, plus
 ```
 9xx    sample offset -> sample starts at byte xx*256 (needs entry (sample, xx) in sample
-       offset table). Loop stays, offset behind loop start -> loop starts at offset. Offset
-       beyond sample end -> looped sample plays loop, sample without loop plays nothing.
+       offset table). Loop stays, offset behind loop start -> loop starts at offset (converter
+       avoids this case with an own sample, see "creating sound files"). Offset beyond sample
+       end -> looped sample plays loop, sample without loop plays nothing.
 ```
 Effects 8 and D unused (converter turns pattern break D into BFF).
 
