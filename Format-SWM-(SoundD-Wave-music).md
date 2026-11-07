@@ -1,6 +1,6 @@
 This is a description of the **SWM** format used to store wave-based song collections managed by the SymbOS Sound Daemon.
 
-SWM is a kind of optimized, RLE-packed and ZX0-compressed Amiga MOD format and can store multiple songs in one file, using the same channels and samples if possible. Since 11/2026 it also carries what ScreamTracker 3 (S3M) modules need: 8 channels, a volume field per note, 8 octaves, a sample offset effect.
+SWM is a kind of optimized, RLE-packed and ZX0-compressed Amiga MOD format and can store multiple songs in one file, using the same channels and samples if possible. Since 11/2026 also for ScreamTracker 3 (S3M) modules: 8 channels, volume field per note, 8 octaves, sample offset effect.
 
 ### Header
 ```
@@ -21,7 +21,7 @@ When compression is used, the following parts "Song information", "Sample inform
                     +1  volume slides (Axy, 5xy, 6xy) also run on the first tick of a row (ST 3.00 files)
                     +2  extended notes: note 1 = period 3424, 8 octaves (see "Periods");
                         without this flag the notes are 1-36 = period 856-113 (files before 11/2026)
-                    +4  a sample offset table follows the sample information
+                    +4  sample offset table behind the sample information
 0012      4B    *res*
 0016     32B    subsong lengthes in global playlist
 0048    ???B    global playlist (sum[subsong lengthes])
@@ -37,13 +37,13 @@ When compression is used, the following parts "Song information", "Sample inform
                     1B   finetune (0-15 like MOD: 1-7 = +1/8..+7/8, 8-15 = -8/8..-1/8 halftone)
 ```
 ### Sample offset table
-Only present with flag +4. One entry for every pair (sample, offset) the effect 9xx uses; the Sound Daemon creates a wave header per entry when the music is loaded (the header points into the sample data from the offset on, so no sample data is copied) and takes the wave IDs out of the effect range 64-127.
+Only with flag +4. One entry per pair (sample, offset) used by effect 9xx. Sound Daemon creates one wave header per entry at load time (header points into sample data from offset on, no sample data copied), wave IDs come from effect range 64-127.
 ```
 ????      1B    number of entries (1-64)
 ????    ???B    entries (number of entries*3)
                     1B   sample (1-63)
                     1B   offset (/256, the xx of 9xx)
-                    1B   0 (the Sound Daemon stores the wave ID here at load time)
+                    1B   0 (Sound Daemon stores wave ID here at load time)
 ```
 ### Pattern information
 ```
@@ -72,30 +72,29 @@ byte 0    byte 1    byte 2    byte 3
 
   iiiiii    instrument (1-63, 0=empty/last one)
  nnnnnnn    note ID (1-96 with flag +2, 1-36 without; 0=empty)
-   vvvvv    volume field (bit 4 in byte 1, bits 0-3 in byte 2): 0 = keep the volume,
-            1-31 = set the volume from silent (1) to full (31); applied before the effect
-            of the row, so Cxx still wins and a volume slide starts from it
+   vvvvv    volume field (bit 4 in byte 1, bits 0-3 in byte 2) -> 0=keep volume,
+            1-31=silent (1) to full (31); applied before row effect, so Cxx wins and
+            volume slide starts from it
     eeee    effect (#0-#F)
 dddddddd    effect data (#00-#FF)
 ```
 ### Effects
 The MOD effects 0-F (E0-EF) as in ProTracker, plus
 ```
-9xx    sample offset: the sample starts at byte xx*256 (needs an entry (sample, xx) in the
-       sample offset table). The loop stays where it is; when the offset lies behind the loop
-       start, the loop starts at the offset. An offset beyond the sample end plays the loop of
-       a looped sample and nothing of a sample without loop.
+9xx    sample offset -> sample starts at byte xx*256 (needs entry (sample, xx) in sample
+       offset table). Loop stays, offset behind loop start -> loop starts at offset. Offset
+       beyond sample end -> looped sample plays loop, sample without loop plays nothing.
 ```
-The effects 8 and D are unused (D = pattern break is converted to BFF).
+Effects 8 and D unused (converter turns pattern break D into BFF).
 
 ### Periods
-Note IDs are converted into Amiga-like periods. Without flag +2 (files before 11/2026):
+Note IDs are converted into Amiga-like periods. Without flag +2 (files before 11/2026)
 ```
 01-12 -> 856,808,762,720,678,640,604,570,538,508,480,453
 13-24 -> 428,404,381,360,339,320,302,285,269,254,240,226
 25-36 -> 214,202,190,180,170,160,151,143,135,127,120,113
 ```
-With flag +2 (8 octaves, the notes 25-60 are the old notes 1-36):
+With flag +2 (8 octaves, notes 25-60 = old notes 1-36)
 ```
 01-12 -> 3424,3232,3048,2880,2712,2560,2416,2280,2152,2032,1920,1812
 13-24 -> 1712,1616,1524,1440,1356,1280,1208,1140,1076,1016,960,906
@@ -106,7 +105,7 @@ With flag +2 (8 octaves, the notes 25-60 are the old notes 1-36):
 73-84 -> 54,51,48,45,43,40,38,36,34,32,30,28
 85-96 -> 27,25,24,23,21,20,19,18,17,16,15,14
 ```
-Slides stop at the periods 14 and 3424.
+Slides stop at periods 14 and 3424
 
 ### Packed channel data
 Channel data is packed using an RLE-style methode. The upper two bits of the next byte describe what should be done.
@@ -118,7 +117,7 @@ Channel data is packed using an RLE-style methode. The upper two bits of the nex
 11xxxxxx                     -> repeat last note x+1 times
 ```
 
-### Limits of the Sound Daemon
-- The uncompressed data without the sample PCM data (everything inside the ZX0 package) must fit into 26.5K; MUSLOD returns "cpu memory full" otherwise.
-- The OPL4 has 128 wave headers in RAM (waves 384-511): 63 for the music samples, the rest (IDs 64-127) for the sample offset variants of the loaded music and for the effects (SWX). A collection which does not fit gives "OPL4 memory full".
-- The player runs at 50 ticks per second (MOD tempo 125).
+### Sound Daemon limits
+- uncompressed data without sample PCM data (ZX0 package) max. 26.5K, else MUSLOD returns "cpu memory full"
+- OPL4 has 128 RAM wave headers (waves 384-511) -> 63 music samples, IDs 64-127 for sample offset variants of loaded music and for effects (SWX); collection which does not fit -> "OPL4 memory full"
+- player runs at 50 ticks per second (MOD tempo 125)

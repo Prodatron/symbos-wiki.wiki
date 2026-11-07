@@ -69,19 +69,19 @@ python3 convert_mod.py [filemask].mod
 python3 convert_mod.py [filemask].s3m
 python3 convert_mod.py [filemask].mod fileout.swm
 ```
-The file mask must contain all files that should be part of the music collection. Without an output file name every file becomes a SWM of its own; with an output file name all files are merged into one collection (MOD and S3M can be mixed, the collection then has 8 channels as soon as one file needs more than 4). The command line tool "zx0.exe" must be placed in the same directory.
+The file mask must contain all files that should be part of the music collection. Without output file name every file becomes one SWM; with output file name all files are merged into one collection (MOD and S3M mixable, collection gets 8 channels as soon as one file needs more than 4). The command line tool "zx0.exe" must be placed in the same directory.
 * the created SWM files can then be tested with the "soundt.exe" tool under SymbOS.
 
-What the converter does with S3M files:
-* a S3M whose order list has several parts (separated by the end marker 255) gives one subsong per part
-* the sample rate of an instrument (C2SPD) becomes a transposition in halftones plus a finetune; notes outside of the 8 octaves of the SWM format are clamped (warning)
-* unsigned samples become signed, 16 bit samples lose their lower byte, stereo samples keep the left channel, samples longer than 65532 bytes are cut (warnings)
-* the volume column goes into the volume field of the SWM note (0-64 -> 31 steps), a key off (^^) becomes volume 0
-* effects: A speed (ticks), B jump (inside the part), C break (row 0 only), D volume slide (DxF/DFy fine, Dxy with both nibbles = slide down y like ST3), E/F portamento (EFx/FFx fine, EEx/FEx extra fine rounded to a fine slide), G, H, J, K, L, O sample offset (9xx), Q retrigger (the volume change x is ignored), R tremolo, S2/S3/S4/SB/SC/SD/SE (= E5/E4/E7/E6/EC/ED/EE), U fine vibrato (depth/4); the effect memory of ST3 (00 = last value) is resolved by the converter
-* not supported (removed with a warning): I tremor, S8/X panning, T tempo, V global volume, S1 glissando, SA stereo control, SF funk repeat
-* the tempo is always 125 (50 ticks per second); a module with another tempo plays slower or faster by the difference
-* files written by ST 3.00 (or with the flag "ST3.00 volume slides") get the SWM flag for volume slides on the first tick
-* limits of the Sound Daemon: the song, sample and pattern data of a music must fit into 26.5K uncompressed (MUSLOD reports "cpu memory full" otherwise); a music can use up to 64 pairs (sample, offset) for 9xx, they take wave IDs out of the effect range (64-127) while the music is loaded
+S3M conversion rules:
+* S3M order list with several parts (separated by end marker 255) -> one subsong per part
+* instrument sample rate (C2SPD) -> transposition in halftones plus finetune; notes outside 8 SWM octaves clamped (warning)
+* unsigned samples -> signed, 16 bit samples lose lower byte, stereo samples keep left channel, samples longer than 65532 bytes cut (warnings)
+* volume column -> SWM note volume field (0-64 -> 31 steps), key off (^^) -> volume 0
+* effects -> A speed (ticks), B jump (inside part), C break (row 0 only), D volume slide (DxF/DFy fine, Dxy with both nibbles = slide down y like ST3), E/F portamento (EFx/FFx fine, EEx/FEx extra fine rounded to fine slide), G, H, J, K, L, O sample offset (9xx), Q retrigger (volume change x ignored), R tremolo, S2/S3/S4/SB/SC/SD/SE (= E5/E4/E7/E6/EC/ED/EE), U fine vibrato (depth/4); ST3 effect memory (00 = last value) resolved by converter
+* not supported (removed with warning) -> I tremor, S8/X panning, T tempo, V global volume, S1 glissando, SA stereo control, SF funk repeat
+* tempo always 125 (50 ticks per second); module with other tempo plays slower or faster by the difference
+* files written by ST 3.00 (or flag "ST3.00 volume slides") get SWM flag for volume slides on first tick
+* Sound Daemon limits -> song, sample and pattern data max. 26.5K uncompressed (else MUSLOD reports "cpu memory full"); max. 64 pairs (sample, offset) for 9xx, they take wave IDs from effect range (64-127) while music is loaded
 
 ### Creating WAVETABLE EFFECT collections
 
